@@ -24,23 +24,29 @@ categoriesWithMissingParents =
   4 -> [5]
   7 -> [10]
 ````
-* - From the input list of drafts, add each category draft non-existing in `keyToId` cached map to a list of `newCategoryDrafts`. 
- - From the input list of drafts, add each category draft existing in `keyToId` cached map to a list of `existingCategoryDrafts`. 
+* a. From the input list of drafts, add each category draft non-existing in `keyToId` cached map to a list of `newCategoryDrafts`. 
+ b. From the input list of drafts, add each category draft existing in `keyToId` cached map to a list of `existingCategoryDrafts`. 
 ````
 newCategoryDrafts = [1, 2, 3, 4, 5]
 existingCategoryDrafts = [6]
 ````
 * For each category draft in `existingCategoryDrafts`, add the key of the draft to `categoryKeysToFetch`
-````categoryKeysToFetch = [6]````
-* - Issue CREATE requests to CTP in parallel on the list `newCategoryDrafts`.
-- On each successful category create:
-a. Add the created category keys to `processedCategoryKeys`.
-````processedCategoryKeys = [1, 2, 3, 4, 5]````
-b. Add a key to id mapping for the newly created category to `keyToId` map.
-c.  Check if it exists in `categoryKeysWithMissingParents` as a missing parent, if it does then it's children are now ready to update their parent field references with the created parent category. For each of the child keys do the following:
+````
+categoryKeysToFetch = [6]
+````
+* 1. Issue CREATE requests to CTP in parallel on the list `newCategoryDrafts`.
+  2. On each successful category create:
+* * Add the created category keys to `processedCategoryKeys`.
+````
+processedCategoryKeys = [1, 2, 3, 4, 5]
+````
+* * Add a key to id mapping for the newly created category to `keyToId` map.
+* *  Check if it exists in `categoryKeysWithMissingParents` as a missing parent, if it does then it's children are now ready to update their parent field references with the created parent category. For each of the child keys do the following:
 i. Add the key to the list `categoryKeysWithResolvedParents`.
-`categoryKeysWithResolvedParents = []`
-ii. If the key was in the newCategoryDrafts list, add the category created to the `categoryDraftsToUpdate` list. (The draft is created from the created Category response from CTP but parent is taken from the categoryKeysWithMissingParents)
+````
+categoryKeysWithResolvedParents = []
+````
+ii. If the key was in the `newCategoryDrafts` list, add the category created to the `categoryDraftsToUpdate` list. (The draft is created from the created Category response from CTP but parent is taken from the `categoryKeysWithMissingParents`)
 ```` 
 categoryDraftsToUpdate = [
 {categoryDraft2} -> {category 2},
@@ -52,12 +58,12 @@ iii.  If the key was not in the `newCategoryDrafts` list, add it to the list `ca
 ````
 categoryKeysToFetch = [6]
 ````
-Fetch all those categories in the `categoryKeysToFetch` list, add to map `categoryDraftsToUpdate`. 
-- If the the draft exists in the input list:-
-- a copy is created from it.
-- If the parent reference on the draft is null, It means the parent might not yet be created, therefore the parent from the fetched category is used. This is to avoid having the error callback being called for unsetting a parent (which is not possible by the CTP API).
-- If not, the draft is copied from the fetched category.
-- If the key of the category exists in the `categoryKeysWithResolvedParents`, overwrite the parent with the
+* Fetch all those categories in the `categoryKeysToFetch` list, add to map `categoryDraftsToUpdate`. 
+* * If the the draft exists in the input list:-
+* * * a copy is created from it.
+* * * If the parent reference on the draft is null, It means the parent might not yet be created, therefore the parent from the fetched category is used. This is to avoid having the error callback being called for unsetting a parent (which is not possible by the CTP API).
+* * If not, the draft is copied from the fetched category.
+* * If the key of the category exists in the `categoryKeysWithResolvedParents`, overwrite the parent with the
 parent saved in `categoryKeysWithMissingParents` for the draft.
 ````
 categoryDraftsToUpdate = [
