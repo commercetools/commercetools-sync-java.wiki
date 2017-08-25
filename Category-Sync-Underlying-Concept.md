@@ -7,9 +7,9 @@ The category sync should be able to handle concurrent execution of category crea
 1. The sync should not expect the given list of categories/drafts to be in hierarchical order, which means that a child Category could preceded it's parent Category in the given list of categories.
 1. As quoted by CTP documentation: Changing parents should not be done concurrently. Concurrent changes of parent categories might currently lead to corrupted ancestor lists (paths). 
 ## Solution Concept
-Therefore a solution is devised which:-
-Handles category sync given a list of categories with any order.
-Handles concurrent execution, when possible, of category sync as opposed to a fully blocking implementation.
+Therefore a solution is devised which:
+- Handles category sync given a list of categories with any order.
+- Handles concurrent execution, when possible, of category sync as opposed to a fully blocking implementation.
 ## Solution Concept in the form of an example
 ### Given
 1. In one batch, the user has an array of 6 categories represented by the following ids (key): (1, 2, 3, 4, 5, 6) that he will pass to the sync module on his CTP project.
