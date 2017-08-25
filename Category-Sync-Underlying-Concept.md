@@ -3,7 +3,7 @@ The category sync should be able to handle concurrent execution of category crea
 ## Impediments
 1. The parent field on a CTP Category is a reference to a parent Category, which means it should be already existing (with an id) on CTP.
 1. Category "ChangeParent" update actions, expects it's value to be a reference to a parent Category, which means it should be already existing (with an id) on CTP.
-1. Points 1&2 infer that a child category can not be fully (with the reference to it's parent) created, if the parent is still not on CTP.
+1. Points 1 and 2 infer that a child category can not be fully (with the reference to it's parent) created, if the parent is still not on CTP.
 1. The sync should not expect the given list of categories/drafts to be in hierarchical order, which means that a child Category could preceded it's parent Category in the given list of categories.
 1. As quoted by CTP documentation: Changing parents should not be done concurrently. Concurrent changes of parent categories might currently lead to corrupted ancestor lists (paths). 
 ## Solution Concept
